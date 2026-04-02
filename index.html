@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Documents | SmokinTerritory</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #032d60;
+      --navy-light: #e8eef5;
+      --accent: #0176D3;
+      --text: #1a1a2e;
+      --text-secondary: #64748b;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --draft: #F59E0B;
+      --approved: #10B981;
+      --superseded: #6B7280;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .header {
+      background: var(--navy);
+      color: #fff;
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .header h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+    .header p { font-size: 13px; opacity: 0.8; }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+    .count {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      display: block;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 2px 8px rgba(1, 118, 211, 0.1);
+    }
+    .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .card p { font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px; }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .badge.draft { background: var(--draft); color: #fff; }
+    .badge.approved { background: var(--approved); color: #fff; }
+    .badge.superseded { background: var(--superseded); color: #fff; }
+    .card time { font-size: 11px; color: var(--text-secondary); }
+    .empty {
+      text-align: center;
+      padding: 60px 24px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    @media print {
+      .header { background: #fff; color: var(--navy); border-bottom: 2px solid var(--navy); }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Design Documents</h1>
+    <p>Engineering specs before we build | SmokinTerritory</p>
+  </div>
+  <div class="container">
+    <div class="count">0 documents</div>
+    <div class="grid">
+      <!-- Cards will be added here as design docs are created -->
+      <!-- Example card:
+      <a href="cms-enrichment/" class="card">
+        <h3>CMS Enrichment Pipeline</h3>
+        <span class="badge draft">DRAFT</span>
+        <p>Expand CMS quality data coverage from 19% to 58% of territory accounts.</p>
+        <div class="card-meta">
+          <span class="badge draft">Integration</span>
+          <time>2026-04-02</time>
+        </div>
+      </a>
+      -->
+    </div>
+    <div class="empty">No design documents yet. Run "design doc for [project]" to create one.</div>
+  </div>
+</body>
+</html>
